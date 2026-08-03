@@ -73,8 +73,10 @@ const handleWhatsappCheckout = () => {
 
 const message = `*NEW ORDER - PROTEINED*
 
-*Customer*     :  ${customer.name}
-*Email*        :  ${customer.email}
+👤 *Customer*     
+${customer.name}
+📧 *Email*   
+${customer.email}
 ━━━━━━━━━━━━━━
 
 🛒 *Order Items*
@@ -85,9 +87,11 @@ ${items}
 
 *Total:* ${rupee(total)}
 
+━━━━━━━━━━━━━━
+
 ${
   customer.notes.trim()
-    ? `*Special Instructions*
+    ? `📝 *Customer Notes*
 ${customer.notes}
 
 `

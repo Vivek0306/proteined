@@ -75,7 +75,7 @@ export default function Modals() {
         <div className="modal slim on" role="dialog" aria-modal="true">
           <div className="m-head">
             <div>
-              <div className="kick">Demo checkout</div>
+              <div className="kick">Hooray!</div>
               <h3>Order placed</h3>
             </div>
             <button className="x" onClick={close} aria-label="Close">&times;</button>
