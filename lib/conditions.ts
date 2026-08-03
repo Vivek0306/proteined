@@ -1,0 +1,116 @@
+import type { ConditionGroup, AllergenGroup } from './types';
+
+export const CONDITIONS: ConditionGroup[] = [
+  { g: 'Heart, blood pressure and blood fats', items: [
+    { id: 'htn', label: 'High blood pressure (hypertension)',
+      note: ['High blood pressure — DASH pattern', 'Keep sodium under about 2,000 mg a day, which is roughly 5 g of salt, and lower still if your doctor has said so. Build meals around vegetables, fruit, pulses, low-fat dairy and lean protein, and keep saturated fat low. Potassium-rich foods — banana, spinach, rajma, tender coconut water — help, unless kidney function is impaired. Our bowls are the easiest fit here; ask for sauce on the side.'] },
+    { id: 'lipid', label: 'High cholesterol / high triglycerides', adj: { fatPct: .22, carbPct: .53 },
+      note: ['High cholesterol', 'Fat is set toward the lower end of the range, and saturated fat is worth keeping under about 7% of energy. Watch the cream- and cheese-based sauces; olive oil, nuts, seeds and fish are better carriers of the fat you do eat. Soluble fibre from oats and pulses helps measurably.'] },
+    { id: 'cad', label: 'Heart disease / after a cardiac event', adj: { fatPct: .24, carbPct: .52 },
+      note: ['Heart disease', 'Same shape as the cholesterol advice, with sodium treated as strictly as blood pressure: under 2,000 mg a day. Two portions of fish a week is the standard suggestion where it suits you. Anything your cardiologist or dietitian has specified overrides all of this.'] },
+    { id: 'stroke', label: 'Previous stroke',
+      note: ['After a stroke', 'Blood pressure, blood fats and blood sugar are all being managed at once, so sodium and saturated fat both come down. If swallowing is affected, texture matters more than macros — bowls, oats and soft-cooked proteins over crumbed and crusty items.'] },
+  ]},
+  { g: 'Blood sugar and weight', items: [
+    { id: 'dm2', label: 'Type 2 diabetes', adj: { carbPct: .48, fatPct: .27 },
+      note: ['Type 2 diabetes — carbohydrate pattern', 'Carbohydrate is set at roughly 48% of energy rather than 55%, and is best spread across three meals rather than concentrated in one. Favour the lower-GI end — brown rice, oats, rajma, chickpeas — and pair carbohydrate with protein and fibre, which is how these dishes are put together anyway. Aim for 30–40 g fibre a day.'] },
+    { id: 'dm1', label: 'Type 1 diabetes', adj: { carbPct: .48 },
+      note: ['Type 1 diabetes', 'The carbohydrate figure per meal matters more to you than the daily total, because it drives your dosing. Every dish on this site prints its carbohydrate in grams, and the builder totals it live as you add things. Your own ratios and your team\u2019s advice decide the insulin.'] },
+    { id: 'pre', label: 'Prediabetes / insulin resistance', adj: { carbPct: .50 },
+      note: ['Prediabetes', 'Carbohydrate is trimmed a little and pushed toward slower sources. The evidence for reversing this is mostly about weight, movement and fibre rather than any single food — a protein-forward plate makes the first two easier to stick to.'] },
+    { id: 'obes', label: 'Obesity / working on weight',
+      note: ['Weight', 'If you have set a fat-loss goal, the deficit is already built into your energy figure. Protein stays high on purpose: it protects muscle while you lose and it is the most filling macro per calorie.'] },
+    { id: 'pcos', label: 'PCOS', adj: { carbPct: .48 },
+      note: ['PCOS', 'Insulin resistance sits behind a lot of PCOS, so the carbohydrate share comes down and moves toward slower, higher-fibre sources. Protein and fibre at every meal steady appetite through the day. Nothing here replaces the plan your gynaecologist or endocrinologist has set.'] },
+    { id: 'bariatric', label: 'After bariatric surgery', adj: { gkgMin: 1.2 },
+      note: ['After bariatric surgery', 'Volume is your limit, not appetite — so protein density is the number to read on every card, and protein comes first on the plate. Portions on this menu will often be two sittings for you. Follow your surgical team\u2019s staged plan on textures, fluids and supplements.'] },
+  ]},
+  { g: 'Kidney, liver and gut', items: [
+    { id: 'ckd', label: 'Chronic kidney disease', adj: { gkgCap: 0.8 },
+      note: ['Kidney disease', 'Protein is capped at the ICMR RDA of 0.8 g/kg here, and not raised for training. Sodium, potassium and phosphorus all need individual limits that a general calculator cannot set — use the figures your nephrologist or renal dietitian gives you instead of these.'] },
+    { id: 'stones', label: 'Kidney stones',
+      note: ['Kidney stones', 'Fluid is the intervention that matters most — most guidance lands around 2.5–3 litres a day. Sodium comes down, and if your stones are calcium-oxalate, very high-oxalate foods like spinach in quantity are worth spacing out rather than stacking. Keep calcium in your diet; cutting it usually backfires.'] },
+    { id: 'nafld', label: 'Fatty liver (MASLD / NAFLD)', adj: { carbPct: .50, fatPct: .25 },
+      note: ['Fatty liver', 'Added sugar and refined carbohydrate do the most damage here, so carbohydrate is trimmed and pushed toward whole sources. Around 7–10% weight loss is the change with the strongest evidence behind it. Alcohol is worth leaving out entirely while you work on it.'] },
+    { id: 'gout', label: 'Gout / high uric acid',
+      note: ['Gout', 'Protein itself is fine; the source is what matters. Dairy and plant proteins are the friendly ones, seafood and organ meats the least. Prawns are the one item on our list to go easy on. Fluid intake and staying off sugary drinks and beer help more than most people expect.'] },
+    { id: 'ibs', label: 'IBS',
+      note: ['IBS', 'Triggers are individual, but the usual suspects on a menu like ours are onion, garlic, wheat in quantity and large legume portions. The ingredient list on every dish is there precisely so you can check before you order rather than after.'] },
+    { id: 'gerd', label: 'Acid reflux / GERD',
+      note: ['Acid reflux', 'Very fatty, very spicy and very large meals are the three reliable triggers, along with eating close to bedtime. The lower-oil, lower-heat end of the menu suits you better — the oil figure on each dish makes that easy to spot.'] },
+    { id: 'celiac', label: 'Coeliac disease', adj: { avoid: ['Gluten'] },
+      note: ['Coeliac disease', 'Gluten has been added to your avoid list, so buns, sourdough, tortillas, wheat noodles and crumbed items are all flagged on the menu. Be aware that our kitchen handles wheat in a shared space, so we cannot promise a gluten-free preparation — please talk to us before ordering.'] },
+    { id: 'lactose', label: 'Lactose intolerance', adj: { avoid: ['Dairy'] },
+      note: ['Lactose intolerance', 'Dairy has been added to your avoid list. Hard cheese and curd are often tolerated in small amounts even when milk is not, so treat the flag as a prompt to ask rather than an absolute.'] },
+    { id: 'ibd', label: 'Crohn\u2019s or ulcerative colitis', adj: { gkgMin: 1.2 },
+      note: ['Inflammatory bowel disease', 'Protein is set a little higher because flares raise needs and absorption falls. During a flare, high-fibre raw vegetables and whole legumes are often the hardest things to manage — the same bowls with cooked vegetables usually go down better. Your gastroenterology team leads on this.'] },
+  ]},
+  { g: 'Hormones, blood and bones', items: [
+    { id: 'hypo', label: 'Hypothyroidism',
+      note: ['Hypothyroidism', 'Nothing on this menu conflicts with treatment. The one practical note: levothyroxine is absorbed best on an empty stomach, and calcium, iron and soya can interfere with it — so keep your tablet well clear of breakfast rather than dropping any food.'] },
+    { id: 'hyper', label: 'Hyperthyroidism', adj: { kcalAdd: 150 },
+      note: ['Hyperthyroidism', 'Energy needs often run higher than an equation predicts while thyroid levels are high, so a small allowance has been added. Weight and appetite are worth tracking with your doctor rather than against this figure.'] },
+    { id: 'anaemia', label: 'Anaemia / low iron',
+      note: ['Low iron', 'Iron from plants absorbs far better alongside vitamin C, so pairing rajma, spinach or soya with tomato, capsicum, lemon or a citrus drink is doing real work. Tea and coffee with the meal block absorption — leave an hour either side.'] },
+    { id: 'bone', label: 'Osteoporosis / low bone density', adj: { gkgMin: 1.0 },
+      note: ['Bone health', 'Calcium, vitamin D and enough protein all matter, and protein is the one most often cut by accident while dieting. Dairy, paneer, ragi, sesame and small fish are the usual calcium carriers. Resistance training does more for bone than any single food.'] },
+    { id: 'vitd', label: 'Vitamin D deficiency',
+      note: ['Vitamin D', 'Food contributes little — sunlight and, where a doctor has advised it, a supplement do the work. Fortified milk, eggs and fish help at the margins.'] },
+    { id: 'preg', label: 'Pregnant', adj: { kcalAdd: 350, proAdd: 10 },
+      note: ['Pregnancy', 'ICMR-NIN adds roughly 350 kcal and extra protein from the second trimester onward, and that has been applied here. The real figure moves by trimester and by your starting weight, and iron, folate, calcium and B12 all need attention that a calorie figure cannot cover. Your obstetrician sets the numbers.'] },
+    { id: 'lact', label: 'Breastfeeding', adj: { kcalAdd: 600, proAdd: 14 },
+      note: ['Breastfeeding', 'An allowance of about 600 kcal and extra protein has been added, in line with ICMR-NIN guidance for the first six months. Fluid intake goes up noticeably too. Adjust with your doctor as feeding changes.'] },
+    { id: 'cancer', label: 'Cancer treatment or recovery', adj: { gkgMin: 1.3 },
+      note: ['Cancer treatment and recovery', 'Protein needs run higher than usual and appetite often runs lower, which is exactly when protein density earns its place on a menu. Small, frequent, dense meals beat three large ones. Treatment can also change taste and tolerance week to week — your oncology dietitian is the right guide.'] },
+    { id: 'none', label: 'None of these', solo: true },
+  ]},
+];
+
+export const CONDITION_MAP: Record<string, { id: string; label: string; adj?: any; note?: [string, string]; solo?: boolean }> = {};
+CONDITIONS.forEach((g) => g.items.forEach((c) => { CONDITION_MAP[c.id] = c; }));
+
+export const ALLERGENS: AllergenGroup[] = [
+  { g: 'The big ones', items: [
+    { id: 'Dairy', label: 'Milk and dairy', sub: 'Curd, cheese, paneer, butter, whey' },
+    { id: 'Egg', label: 'Egg', sub: 'Includes mayonnaise and aioli' },
+    { id: 'Gluten', label: 'Wheat and gluten', sub: 'Buns, sourdough, tortillas, noodles' },
+    { id: 'Peanut', label: 'Peanut' },
+    { id: 'Tree nuts', label: 'Tree nuts', sub: 'Almond, cashew, walnut' },
+    { id: 'Soy', label: 'Soy', sub: 'Tofu, soya chunks, soy sauce, gochujang' },
+    { id: 'Fish', label: 'Fish' },
+    { id: 'Shellfish', label: 'Shellfish', sub: 'Prawns' },
+    { id: 'Sesame', label: 'Sesame', sub: 'Seeds and tahini' },
+  ]},
+  { g: 'Also asked for', items: [
+    { id: 'Mustard', label: 'Mustard' },
+    { id: 'Coconut', label: 'Coconut' },
+    { id: 'Corn', label: 'Corn' },
+    { id: 'Nightshades', label: 'Nightshades', sub: 'Tomato, capsicum, chilli, potato' },
+    { id: 'Onion & garlic', label: 'Onion and garlic' },
+    { id: 'Sulphites', label: 'Sulphites', sub: 'Pickles, vinegar' },
+    { id: 'Yeast', label: 'Yeast' },
+  ]},
+];
+
+export const ALLERGEN_RULES: [string, RegExp][] = [
+  ['Dairy', /curd|yoghurt|yogurt|tzatziki|cheese|feta|paneer|milk|mascarpone|butter|whey|cream/i],
+  ['Gluten', /bun|sourdough|tortilla|noodle|crumbed|breaded|oats|teriyaki|schezwan|soy sauce/i],
+  ['Egg', /egg|omelette|custard|aioli|mayo/i],
+  ['Soy', /soya|soy|teriyaki|gochujang|schezwan|tofu|edamame/i],
+  ['Fish', /fish/i],
+  ['Shellfish', /prawn|shrimp/i],
+  ['Tree nuts', /almond|walnut|cashew|coconut/i],
+  ['Peanut', /peanut/i],
+  ['Sesame', /sesame|tahini/i],
+  ['Mustard', /mustard/i],
+];
+
+export const AVOID_RULES: [string, RegExp][] = [
+  ...ALLERGEN_RULES,
+  ['Coconut', /coconut/i],
+  ['Corn', /corn|maize/i],
+  ['Nightshades', /tomato|capsicum|jalape|chilli|chili|peri-peri|paprika|potato/i],
+  ['Onion & garlic', /onion|garlic|toum|aioli/i],
+  ['Sulphites', /pickle|pickled|vinegar|wine/i],
+  ['Yeast', /sourdough|bun|bread|yeast/i],
+];
