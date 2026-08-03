@@ -81,7 +81,7 @@ export default function Modals() {
             <button className="x" onClick={close} aria-label="Close">&times;</button>
           </div>
           <div className="m-body">
-            <p>Thanks — your order has been noted. In the live site the kitchen would have it now.</p>
+            <p>Thanks — your order has been placed on WhatsApp. We will reach out to you soon!</p>
           </div>
           <div className="m-foot">
             <button className="btn sm" onClick={close} style={{ marginLeft: 'auto' }}>Done</button>

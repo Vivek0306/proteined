@@ -21,7 +21,7 @@ export default function LearnPanel() {
         <section>
           <div className="statgrid">
             <div><b className="num">0.83</b><span>g protein per kg body weight — ICMR-NIN 2020 safe intake for a healthy adult</span></div>
-            <div><b className="num">1.2–2.0</b><span>g/kg — the working range once you are training seriously</span></div>
+            <div><b className="num">1.2-2.0</b><span>g/kg — the working range once you are training seriously</span></div>
             <div><b className="num">~9</b><span>kcal in a single millilitre of oil — the easiest number to lose track of</span></div>
             <div><b className="num">30 g</b><span>fibre a day, the target most Indian adults miss</span></div>
           </div>

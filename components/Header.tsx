@@ -5,14 +5,14 @@ import type { PanelId } from '@/lib/types';
 
 const NAV_ITEMS: { id: PanelId; label: string }[] = [
   { id: 'home', label: 'Home' },
-  { id: 'calc', label: 'Daily Targets' },
+  // { id: 'calc', label: 'Daily Targets' },
   { id: 'menu', label: 'Menu' },
-  { id: 'build', label: 'Build a Meal' },
-  { id: 'you', label: 'Your Space' },
+  // { id: 'build', label: 'Build a Meal' },
+  // { id: 'you', label: 'Your Space' },
   { id: 'learn', label: 'Nutrition' },
   { id: 'plans', label: 'Subscribe' },
   { id: 'dine', label: 'Dine In' },
-  { id: 'talk', label: 'Talk to Us' },
+  // { id: 'talk', label: 'Talk to Us' },
 ];
 
 export default function Header() {

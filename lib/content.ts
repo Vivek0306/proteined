@@ -83,14 +83,14 @@ export const FAQ: FaqItem[] = [
     a: 'Yes — tofu, soya chunks, rajma, chickpeas and whey or milk protein are all in the builder with their numbers. Soya chunks in particular do a lot of work: 26 g of protein for 172 kcal. Every chicken dish can be swapped to paneer, tofu or soya at the same price.' },
   { q: 'I have diabetes. Can I eat here?',
     a: 'Generally yes, and the calculator adjusts your carbohydrate share to about 48% of energy if you pick it from the health conditions list. The bowls built on brown rice, rajma, chickpeas and oats are the lower-GI end of the menu, and pairing carbohydrate with protein and fibre is how these recipes are put together anyway. Your doctor or dietitian sets your actual limits — this site does not.' },
-  { q: 'What does &ldquo;protein density&rdquo; mean and why should I care?',
+  { q: 'What does protein density mean and why should I care?',
     a: 'It is grams of protein per 100 kcal. It tells you what you are getting for the calories you spend. If you are eating in a deficit it is the single most useful number on a menu, because a dense dish leaves more room in your day. Above 8 g/100 kcal is lean; below 4 is mostly carbohydrate or fat.' },
   { q: 'Can I pause a subscription?',
     a: 'Any day, without losing the days you have paid for. Travel, illness, a week where you would rather cook — pause it and pick it up when you are back.' },
   { q: 'Do you handle allergies?',
     a: 'Add them on the Daily Targets page and every dish that contains one gets flagged on the menu, with a one-tap filter to hide them. But that flag is derived from our recipe list, and our kitchen handles wheat, dairy, egg, soy, fish, shellfish, sesame and nuts in a shared space, so cross-contact is possible on anything. Tell us when you order and we will tell you honestly whether we can serve you safely.' },
-  { q: 'Does anything I type here get saved?',
-    a: 'No. Your details, targets, saved dishes and week plan live in this browser tab only, for this visit. Close the tab and they are gone. A live version would put them behind a login instead.' },
+  // { q: 'Does anything I type here get saved?',
+    // a: 'No. Your details, targets, saved dishes and week plan live in this browser tab only, for this visit. Close the tab and they are gone. A live version would put them behind a login instead.' },
 ];
 
 export const GAP: GapItem[] = [
