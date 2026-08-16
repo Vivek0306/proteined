@@ -16,6 +16,10 @@ export interface Dish {
   img?: string;
 }
 
+export interface AdminDish extends Dish {
+  is_available: boolean;
+}
+
 export interface Ingredient {
   id: string;
   n: string;
