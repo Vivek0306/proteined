@@ -71,6 +71,7 @@ export default function MenuManager({
             window.location.reload();
         } catch (error) {
             console.error(error);
+
             alert(
                 error instanceof Error
                     ? error.message
@@ -121,6 +122,7 @@ export default function MenuManager({
             setUpdatingId(null);
         }
     }
+
     return (
         <>
             <div className="mb-8 flex items-center justify-between">
@@ -158,7 +160,8 @@ export default function MenuManager({
             </div>
 
             <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white">
-                <div className="grid grid-cols-[1fr_140px_100px_180px] border-b border-gray-200 px-6 py-4 text-sm font-semibold text-gray-500">
+                {/* Table header */}
+                <div className="grid grid-cols-[1fr_140px_100px_220px] border-b border-gray-200 px-6 py-4 text-sm font-semibold text-gray-500">
                     <span>Dish</span>
                     <span>Category</span>
                     <span>Price</span>
@@ -168,63 +171,104 @@ export default function MenuManager({
                 {menu.map((dish) => (
                     <div
                         key={dish.id}
-                        className={`grid grid-cols-[1fr_140px_100px_180px] items-center border-b border-gray-100 px-6 py-5 last:border-b-0 ${!dish.is_available
+                        className={`grid grid-cols-[1fr_140px_100px_220px] items-center border-b border-gray-100 px-6 py-5 last:border-b-0 ${
+                            !dish.is_available
                                 ? "opacity-60"
                                 : ""
-                            }`}
+                        }`}
                     >
-                        <div>
-                            <p className="font-semibold text-gray-900">
-                                {dish.n}
-                            </p>
+                        {/* Dish */}
+                        <div className="flex min-w-0 items-center gap-4">
+                            {/* Image */}
+                            <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-gray-100">
+                                {dish.img ? (
+                                    <img
+                                        src={dish.img}
+                                        alt={dish.n}
+                                        className="h-full w-full object-cover"
+                                    />
+                                ) : (
+                                    <div className="flex h-full w-full items-center justify-center text-xs text-gray-400">
+                                        No image
+                                    </div>
+                                )}
+                            </div>
 
-                            <p className="mt-1 text-sm text-gray-500">
-                                {dish.pro}g protein · {dish.kcal} kcal
-                            </p>
+                            {/* Dish information */}
+                            <div className="min-w-0">
+                                <p className="truncate font-semibold text-gray-900">
+                                    {dish.n}
+                                </p>
+
+                                <p className="mt-1 text-sm text-gray-500">
+                                    {dish.pro > 0
+                                        ? `${dish.pro}g protein`
+                                        : "Protein N/A"}
+                                    {" · "}
+                                    {dish.kcal > 0
+                                        ? `${dish.kcal} kcal`
+                                        : "Calories N/A"}
+                                </p>
+                            </div>
                         </div>
 
-                        <span className="text-sm text-gray-600">
+                        {/* Category */}
+                        <span className="text-md text-gray-600">
                             {dish.cat}
                         </span>
 
+                        {/* Price */}
                         <span className="font-semibold">
                             ₹{dish.p}
                         </span>
+
+                        {/* Actions */}
                         <div className="flex items-center gap-4">
                             <button
                                 type="button"
                                 onClick={() =>
                                     toggleAvailability(dish)
                                 }
-                                disabled={updatingId === dish.id}
-                                className={`rounded-full px-3 py-1.5 text-xs font-semibold ${dish.is_available
+                                disabled={
+                                    updatingId === dish.id
+                                }
+                                className={`rounded-full px-4 py-1.5 text-sm font-semibold ${
+                                    dish.is_available
                                         ? "bg-green-100 text-green-700"
                                         : "bg-gray-200 text-gray-600"
-                                    }`}
+                                }`}
                             >
                                 {updatingId === dish.id
                                     ? "Updating..."
                                     : dish.is_available
-                                        ? "Available"
-                                        : "Unavailable"}
+                                        ? "Mark Unvailable"
+                                        : "Mark Available"}
                             </button>
 
                             <button
                                 type="button"
-                                onClick={() => openEdit(dish)}
-                                disabled={updatingId === dish.id}
-                                className="text-sm font-semibold underline"
+                                onClick={() =>
+                                    openEdit(dish)
+                                }
+                                disabled={
+                                    updatingId === dish.id
+                                }
+                                className="rounded-full bg-blue-100 text-blue-700  px-4 py-1.5  text-sm font-semibold"
                             >
-                                Edit
+                                Edit ✏️
                             </button>
 
                             <button
                                 type="button"
-                                onClick={() => deleteDish(dish)}
-                                disabled={updatingId === dish.id}
-                                className="text-sm font-semibold text-red-600 hover:text-red-800"
+                                onClick={() =>
+                                    deleteDish(dish)
+                                }
+                                disabled={
+                                    updatingId === dish.id
+                                }
+                                className="rounded-full bg-red-100 text-red-700  px-4 py-1.5  text-sm font-semibold text-red-600 hover:text-red-800"
                             >
-                                Delete
+                                Delete 🗑️
                             </button>
                         </div>
                     </div>
@@ -233,8 +277,14 @@ export default function MenuManager({
 
             {showForm && (
                 <MenuForm
-                    mode={editingDish ? "edit" : "create"}
-                    dish={editingDish ?? undefined}
+                    mode={
+                        editingDish
+                            ? "edit"
+                            : "create"
+                    }
+                    dish={
+                        editingDish ?? undefined
+                    }
                     onClose={closeForm}
                 />
             )}

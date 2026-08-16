@@ -542,6 +542,9 @@ export default function MenuForm({
               <label className="text-sm font-medium">
                 Ingredients
               </label>
+              <label className="text-md font-medium text-gray-500">
+                (NO NEED TO FILL IF YOU DON'T WANT TO)
+              </label>
 
               <button
                 type="button"
