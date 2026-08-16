@@ -7,11 +7,12 @@ import {
     UtensilsCrossed,
     Eye,
     EyeOff,
+    LogOut,
 } from "lucide-react";
 import { useState } from "react";
 import MenuForm from "./MenuForm";
 import type { AdminDish } from "@/lib/types";
-
+import { createClient } from "@/lib/supabase/client";
 export default function MenuManager({
     menu,
 }: {
@@ -73,7 +74,7 @@ export default function MenuManager({
             if (!response.ok) {
                 throw new Error(
                     result.error ||
-                        "Failed to update availability"
+                    "Failed to update availability"
                 );
             }
 
@@ -115,7 +116,7 @@ export default function MenuManager({
             if (!response.ok) {
                 throw new Error(
                     result.error ||
-                        "Failed to delete dish"
+                    "Failed to delete dish"
                 );
             }
 
@@ -144,6 +145,20 @@ export default function MenuManager({
         menu.map((dish) => dish.cat)
     ).size;
 
+    async function handleLogout() {
+
+        const supabase = createClient();
+        const { error } = await supabase.auth.signOut();
+
+        if (error) {
+            console.error("Logout failed:", error);
+            alert("Failed to logout. Please try again.");
+            return;
+        }
+
+        window.location.href = "/admin/login";
+    }
+
     return (
         <>
             <div className="min-h-screen bg-[#f7f7f5]">
@@ -169,20 +184,31 @@ export default function MenuManager({
                             </h1>
 
                             <p className="mt-2 max-w-xl text-sm leading-6 text-gray-500 sm:text-base">
-                                Manage your dishes, pricing,
-                                availability and menu images
-                                from one place.
+                                Manage your dishes, pricing, availability
+                                and menu images from one place.
                             </p>
                         </div>
 
-                        <button
-                            type="button"
-                            onClick={openCreate}
-                            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-black px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-gray-800 active:scale-[0.98]"
-                        >
-                            <Plus size={17} />
-                            Add Dish
-                        </button>
+                        <div className="flex items-center gap-3">
+                            <button
+                                type="button"
+                                onClick={handleLogout}
+                                className="inline-flex h-10 items-center gap-2 rounded-xl border border-gray-200 bg-white px-3.5 text-sm font-medium text-gray-600 shadow-sm transition hover:border-gray-300 hover:bg-gray-50 hover:text-gray-900"
+                            >
+                                <LogOut size={15} />
+
+                                <span>Logout</span>
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={openCreate}
+                                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-black px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-gray-800 active:scale-[0.98]"
+                            >
+                                <Plus size={17} />
+                                Add Dish
+                            </button>
+                        </div>
                     </div>
 
                     {/* Stats */}
@@ -261,11 +287,10 @@ export default function MenuManager({
                             {menu.map((dish) => (
                                 <div
                                     key={dish.id}
-                                    className={`group border-b border-gray-100 px-4 py-4 transition last:border-b-0 sm:px-6 sm:py-5 ${
-                                        !dish.is_available
-                                            ? "bg-gray-50/60"
-                                            : "hover:bg-gray-50/70"
-                                    }`}
+                                    className={`group border-b border-gray-100 px-4 py-4 transition last:border-b-0 sm:px-6 sm:py-5 ${!dish.is_available
+                                        ? "bg-gray-50/60"
+                                        : "hover:bg-gray-50/70"
+                                        }`}
                                 >
                                     <div className="grid gap-4 lg:grid-cols-[minmax(300px,1fr)_150px_100px_250px] lg:items-center">
                                         {/* Dish */}
@@ -275,11 +300,10 @@ export default function MenuManager({
                                                     <img
                                                         src={dish.img}
                                                         alt={dish.n}
-                                                        className={`h-full w-full object-cover transition duration-300 group-hover:scale-105 ${
-                                                            !dish.is_available
-                                                                ? "grayscale"
-                                                                : ""
-                                                        }`}
+                                                        className={`h-full w-full object-cover transition duration-300 group-hover:scale-105 ${!dish.is_available
+                                                            ? "grayscale"
+                                                            : ""
+                                                            }`}
                                                     />
                                                 ) : (
                                                     <div className="flex h-full w-full flex-col items-center justify-center gap-1 text-gray-400">
@@ -310,22 +334,22 @@ export default function MenuManager({
 
                                                     {dish.veg ===
                                                         1 && (
-                                                        <span className="hidden rounded-md bg-green-50 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-green-700 sm:inline-flex">
-                                                            Veg
-                                                        </span>
-                                                    )}
+                                                            <span className="hidden rounded-md bg-green-50 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-green-700 sm:inline-flex">
+                                                                Veg
+                                                            </span>
+                                                        )}
                                                 </div>
 
                                                 <p className="mt-1 line-clamp-1 text-xs text-gray-400 sm:text-sm">
                                                     {dish.pro >
-                                                    0
+                                                        0
                                                         ? `${dish.pro}g protein`
                                                         : "Protein N/A"}
 
                                                     {" · "}
 
                                                     {dish.kcal >
-                                                    0
+                                                        0
                                                         ? `${dish.kcal} kcal`
                                                         : "Calories N/A"}
                                                 </p>
@@ -366,11 +390,10 @@ export default function MenuManager({
                                                             ? "Hide from customer menu"
                                                             : "Show on customer menu"
                                                     }
-                                                    className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition ${
-                                                        dish.is_available
-                                                            ? "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
-                                                            : "border-gray-200 bg-gray-100 text-gray-600 hover:bg-gray-200"
-                                                    }`}
+                                                    className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition ${dish.is_available
+                                                        ? "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                                                        : "border-gray-200 bg-gray-100 text-gray-600 hover:bg-gray-200"
+                                                        }`}
                                                 >
                                                     {dish.is_available ? (
                                                         <Eye
@@ -505,13 +528,13 @@ export default function MenuManager({
 
                             {unavailableCount >
                                 0 && (
-                                <span>
-                                    {
-                                        unavailableCount
-                                    } hidden from
-                                    customers
-                                </span>
-                            )}
+                                    <span>
+                                        {
+                                            unavailableCount
+                                        } hidden from
+                                        customers
+                                    </span>
+                                )}
                         </div>
                     )}
                 </div>

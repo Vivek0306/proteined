@@ -350,7 +350,7 @@ export default function MenuForm({
             onClick={onClose}
             className="text-2xl text-gray-400 hover:text-black"
           >
-            X
+            x
           </button>
         </div>
 
