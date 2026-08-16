@@ -255,7 +255,7 @@ export default function MenuManager({
                                 }
                                 className="rounded-full bg-blue-100 text-blue-700  px-4 py-1.5  text-sm font-semibold"
                             >
-                                Edit ✏️
+                                Edit
                             </button>
 
                             <button
@@ -268,7 +268,7 @@ export default function MenuManager({
                                 }
                                 className="rounded-full bg-red-100 text-red-700  px-4 py-1.5  text-sm font-semibold text-red-600 hover:text-red-800"
                             >
-                                Delete 🗑️
+                                Delete
                             </button>
                         </div>
                     </div>
