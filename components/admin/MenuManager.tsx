@@ -178,7 +178,7 @@ export default function MenuManager({
                                     />
                                 </div>
 
-                                <span className="text-xs font-bold uppercase tracking-[0.2em] text-gray-500">
+                                <span className="text-xs font-bold uppercase tracking-[0.2em] text-gray-500 cursor-pointer" onClick={() => window.location.href = '/'}>
                                     Proteined
                                 </span>
                             </div>
@@ -216,7 +216,7 @@ export default function MenuManager({
                     {/* =====================================================
                     COMPACT STATS
                 ====================================================== */}
-                    <div className="flex flex-row justify-between overflow-hidden px-5 rounded-2xl border border-gray-200 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:mb-8">
+                    <div className="mb-6 flex flex-row justify-between overflow-hidden px-5 rounded-2xl border border-gray-200 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:mb-8">
                         <div className="px-3 py-4 sm:px-2">
                             <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
                                 Dishes

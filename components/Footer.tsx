@@ -35,8 +35,8 @@ export default function Footer() {
           <ul>
             <li><button onClick={() => go('calc')}>Daily targets</button></li>
             <li><button onClick={() => go('you')}>Your space</button></li>
-            <li><button onClick={() => go('learn')}>The numbers explained</button></li>
             <li><button onClick={() => go('talk')}>Talk to us</button></li>
+            <li><button onClick={() => window.location.href = '/admin/login'}>Admin</button></li>
           </ul>
         </div>
         <div>
