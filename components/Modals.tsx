@@ -1,16 +1,17 @@
 'use client';
 
-import { useStore, MENU } from '@/lib/store';
+import { useStore } from '@/lib/store';
 import { artFor } from '@/lib/art';
 import { GLOSS, VIDEO, CAT_TINT, REF, ACT_LABEL, GOAL_LABEL } from '@/lib/content';
 import { density, densityLabel, allergensFor, fibreOf, esc, rupee, pct, clamp, bmiBand, slotFor } from '@/lib/utils-content';
 import { refDay, dishBlocked } from '@/lib/store';
+import type { Dish } from "@/lib/types";
 import { useEffect } from 'react';
 
 export default function Modals() {
   const {
     openModal, setOpenModal, openDishId, setOpenDishId, openGlossKey, setOpenGlossKey,
-    targets, saved, toggleSave, addToCart, compare, addCompare, clearCompare, profile,
+    targets, saved, toggleSave, addToCart, compare, addCompare, clearCompare, profile, menu
   } = useStore();
 
   const close = () => {
@@ -27,7 +28,7 @@ export default function Modals() {
     return () => document.removeEventListener('keydown', handler);
   }, []);
 
-  const dish = openDishId ? MENU.find((m) => m.id === openDishId) : null;
+  const dish = openDishId ? menu.find((m) => m.id === openDishId) : null;
   const gloss = openGlossKey ? GLOSS[openGlossKey] : null;
   const isDishModal = openModal === 'dish' && !!dish;
   const isGlossModal = openModal === 'gloss' && !!gloss;
@@ -68,7 +69,7 @@ export default function Modals() {
       )}
 
       {isCmpModal && compare.length >= 2 && (
-        <CompareModal ids={compare} onClose={close} onClear={() => { clearCompare(); }} />
+        <CompareModal ids={compare} onClose={close} onClear={() => { clearCompare(); }} menu={menu} />
       )}
 
       {isDoneModal && (
@@ -124,7 +125,7 @@ function DishModal({ dish, targets, saved, onClose, onAdd, onSave, onCompare, pr
   const ref = refDay(targets);
   const refLabel = targets ? 'of your daily target' : 'of a 2,000 kcal reference day';
   const d = density(dish);
-  const al = allergensFor(dish);
+  const al = dish.allergens ?? [];
   const bad = dishBlocked(dish, profile.allg);
   const per100 = (k: number) => (k / dish.wt) * 100;
   const fibreEst = fibreOf(dish);
@@ -158,8 +159,8 @@ function DishModal({ dish, targets, saved, onClose, onAdd, onSave, onCompare, pr
             ${line('Protein', dish.pro, ' g', ref.pro, 'var(--pro)')}
             ${line('Carbohydrate', dish.carb, ' g', ref.carb, 'var(--carb)')}
             ${line('Fat', dish.fat, ' g', ref.fat, 'var(--fat)')}
-            ${line('Fibre (estimated)', fibreEst, ' g', ref.fibre, 'var(--fib)')}
-            ${line('Added cooking oil', dish.oil, ' ml', 15, 'var(--oil)')}
+            <!-- ${line('Fibre (estimated)', fibreEst, ' g', ref.fibre, 'var(--fib)')} -->
+            <!-- ${line('Added cooking oil', dish.oil, ' ml', 15, 'var(--oil)')} -->
             <div class="mline"><div class="mline-t">
               <span style="flex:1">Protein density</span>
               <b class="num">${d.toFixed(1)} g/100 kcal</b>
@@ -167,10 +168,11 @@ function DishModal({ dish, targets, saved, onClose, onAdd, onSave, onCompare, pr
             </div></div>
           </div>
         </div>
-        <p class="fineprint">Percentages are ${refLabel}. Added-oil percentage is against the 15 ml per-meal kitchen guideline. Fibre is estimated from the carbohydrate profile of the recipe.</p>
+        <p class="fineprint">Percentages are ${refLabel}. Macros are estimated based on the portion sizes used in the recipe.</p>
       </div>
       <div>
-        <div class="blocktitle">What is in it</div>
+        ${dish.ing.length ? `
+          <div class="blocktitle">What is in it</div>
         <table class="ing-table">
           <thead><tr><th>Ingredient</th><th>Quantity</th></tr></thead>
           <tbody>
@@ -185,6 +187,9 @@ function DishModal({ dish, targets, saved, onClose, onAdd, onSave, onCompare, pr
           <div class="subbox"><span class="label">Carbohydrate</span><span class="v">${per100(dish.carb).toFixed(1)} g</span></div>
           <div class="subbox"><span class="label">Fat</span><span class="v">${per100(dish.fat).toFixed(1)} g</span></div>
         </div>
+          
+          ` : ``}
+        
         <div class="blocktitle" style="margin-top:22px">Allergens</div>
         <div class="tags">
           ${al.length ? al.map((a: string) => `<span class="tag ${bad.includes(a) ? 'alert' : 'flat'}">${a}</span>`).join('') : '<span class="tag">None flagged</span>'}
@@ -227,8 +232,8 @@ function DishModal({ dish, targets, saved, onClose, onAdd, onSave, onCompare, pr
   );
 }
 
-function CompareModal({ ids, onClose, onClear }: any) {
-  const [a, b] = ids.map((id: string) => MENU.find((m) => m.id === id));
+function CompareModal({ ids, onClose, onClear, menu }: any) {
+  const [a, b] = ids.map((id: string) => menu.find((m: Dish) => m.id === id));
   const row = (label: string, va: any, vb: any, better: string, unit = '') => {
     let wa = '', wb = '';
     if (better === 'hi') { wa = va > vb ? 'win' : ''; wb = vb > va ? 'win' : ''; }

@@ -45,6 +45,7 @@ export async function POST(request: Request) {
       vegetarian,
       description,
       ingredients,
+      allergens
     } = body;
 
     if (
@@ -92,6 +93,7 @@ export async function POST(request: Request) {
         ingredients: ingredients ?? [],
         image_url: null,
         is_available: true,
+        allergens: Array.isArray(allergens) ? allergens : [],
       })
       .select()
       .single();

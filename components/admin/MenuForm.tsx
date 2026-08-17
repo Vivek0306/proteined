@@ -15,15 +15,8 @@ interface MenuFormProps {
   onClose: () => void;
 }
 
-const categories = [
-  "Burgers",
-  "Wraps",
-  "Sandos",
-  "Rice bowls",
-  "Noodle bowls",
-  "Oat bowls",
-  "French toast",
-];
+const categories = [ "Burgers", "Wraps", "Sandos", "Rice bowls", "Noodle bowls", "Oat bowls", "French toast",];
+const allergens = ["Milk", "Egg", "Wheat", "Gluten", "Soy", "Peanuts", "Tree nuts", "Fish", "Shellfish", "Sesame"];
 
 const icons = [
   { value: "burger", label: "Burger" },
@@ -47,6 +40,7 @@ export default function MenuForm({
   const [name, setName] = useState(dish?.n ?? "");
   const [category, setCategory] = useState(dish?.cat ?? "Burgers");
   const [icon, setIcon] = useState(dish?.ic ?? "burger");
+  const [selectedAllergens, setSelectedAllergens] = useState<string[]>(dish?.allergens ?? []);
 
   const [price, setPrice] = useState(
     dish ? String(dish.p) : ""
@@ -124,7 +118,7 @@ export default function MenuForm({
     setWeight(String(dish.wt));
     setVegetarian(dish.veg === 1);
     setDescription(dish.d);
-
+    setSelectedAllergens(dish.allergens ?? []);
     setIngredients(
       dish.ing.length
         ? dish.ing.map(([name, quantity]) => ({
@@ -204,6 +198,7 @@ export default function MenuForm({
       vegetarian,
       description: description.trim(),
       ingredients: cleanIngredients,
+      allergens: selectedAllergens,
     };
 
     try {
@@ -536,7 +531,30 @@ export default function MenuForm({
               placeholder="Describe the dish..."
             />
           </div>
+          <div>
+            <div className="mb-3">
+              <label className="block text-sm font-medium">Allergens</label>
+              <p className="mt-1 text-xs text-gray-500">Select all allergens present in this dish.</p>
+            </div>
 
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {allergens.map((allergen) => {
+                const selected = selectedAllergens.includes(allergen);
+
+                return (
+                  <label key={allergen} className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm transition ${selected ? "border-black bg-gray-50" : "border-gray-200 hover:border-gray-400"}`}>
+                    <input
+                      type="checkbox"
+                      checked={selected}
+                      onChange={() => setSelectedAllergens((current) => selected ? current.filter((item) => item !== allergen) : [...current, allergen])}
+                      className="h-4 w-4"
+                    />
+                    <span>{allergen}</span>
+                  </label>
+                );
+              })}
+            </div>
+          </div>
           <div>
             <div className="mb-3 flex items-center justify-between">
               <label className="text-sm font-medium">

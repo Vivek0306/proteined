@@ -71,7 +71,7 @@ export async function POST(request: Request) {
     if (file.size > MAX_FILE_SIZE) {
       return NextResponse.json(
         {
-          error: "Image must be smaller than 5 MB",
+          error: "Image must be smaller than 10 MB",
         },
         { status: 400 }
       );

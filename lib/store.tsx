@@ -89,6 +89,9 @@ interface Store {
 
   pickTarget: { day: string; slot: string } | null;
   setPickTarget: (t: { day: string; slot: string } | null) => void;
+
+  menu: Dish[];
+  setMenu: (m: Dish[]) => void;
 }
 
 const Ctx = createContext<Store | null>(null);
@@ -134,6 +137,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [pickTarget, setPickTarget] = useState<{ day: string; slot: string } | null>(null);
   const mealSeqRef = useRef(0);
+  const [menu, setMenu] = useState<Dish[]>([]);
 
   const toast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -406,6 +410,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     toast, toastMsg, toastVisible,
     openDishId, setOpenDishId, openGlossKey, setOpenGlossKey, openModal, setOpenModal, drawerOpen, setDrawerOpen,
     pickTarget, setPickTarget,
+    menu, setMenu,
   };
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

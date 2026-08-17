@@ -75,6 +75,7 @@ export async function PUT(
       ingredients,
       image,
       isAvailable,
+      allergens,
     } = body;
 
     if (
@@ -140,20 +141,10 @@ export async function PUT(
               ? null
               : Number(oil),
 
-          weight:
-            weight === "" ||
-            weight === null ||
-            weight === undefined
-              ? null
-              : Number(weight),
-
-          is_vegetarian:
-            Boolean(vegetarian),
-
+          weight: weight === "" || weight === null || weight === undefined ? null : Number(weight),
+          is_vegetarian: Boolean(vegetarian),
           description,
-
-          ingredients:
-            ingredients ?? [],
+          ingredients: ingredients ?? [],
 
           /*
            * Only change image_url when an image
@@ -172,8 +163,8 @@ export async function PUT(
               }
             : {}),
 
-          updated_at:
-            new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+          allergens: Array.isArray(allergens) ? allergens : [],
         })
         .eq("id", params.id)
         .select()

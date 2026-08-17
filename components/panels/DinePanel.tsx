@@ -135,7 +135,7 @@ export default function DinePanel() {
               const n = (document.getElementById('r-name') as HTMLInputElement).value.trim();
               if (!n) { toast('Add a name so we know who to hold the table for'); return; }
               toast(`Table requested for ${n} — we will call to confirm`);
-            }}>Request table</button>
+            }}>Get In Touch</button>
             <p className="fineprint">Have queries? Get in touch with us.</p>
           </div>
         </div>

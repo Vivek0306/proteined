@@ -28,6 +28,8 @@ export interface MenuItemRow {
 
   created_at: string;
   updated_at: string;
+
+  allergens: string[];
 }
 
 
@@ -61,6 +63,8 @@ export function toDish(row: MenuItemRow): AdminDish {
     d: row.description,
 
     ing: ingredients,
+
+    allergens: row.allergens ?? [],
 
     ...(row.image_url
       ? { img: row.image_url }

@@ -14,6 +14,7 @@ export interface Dish {
   d: string;
   ing: [string, string][];
   img?: string;
+  allergens?: string[]
 }
 
 export interface AdminDish extends Dish {
