@@ -17,7 +17,7 @@ export function flagsFor(m: Dish, allg: string[], topProId?: string, topDensityI
   if (m.id === topDensityId) out.push(["Best per calorie", "warm"]);
   if (m.id === topLightId) out.push(["Lightest", "warm"]);
   if (out.length < 2 && m.pro >= 31) out.push(["31 g+ protein", ""]);
-  if (out.length < 2 && m.oil <= 5) out.push(["Low oil", "warm"]);
+  // if (out.length < 2 && m.oil <= 5) out.push(["Low oil", "warm"]);
   if (out.length < 2 && m.kcal < 400) out.push(["Under 400", "warm"]);
 
   return out.slice(0, 2);

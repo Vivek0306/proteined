@@ -200,7 +200,7 @@ function DishModal({ dish, targets, saved, onClose, onAdd, onSave, onCompare, pr
         <div class="tags">
           <span class="tag ${dish.pro >= 30 ? '' : 'plain'}">${dish.pro} g protein</span>
           <span class="tag ${dish.kcal < 400 ? '' : 'plain'}">${dish.kcal} kcal</span>
-          <span class="tag ${dish.oil <= 5 ? '' : (dish.oil > 10 ? 'warn' : 'plain')}">${dish.oil} ml oil</span>
+          <!-- <span class="tag ${dish.oil <= 5 ? '' : (dish.oil > 10 ? 'warn' : 'plain')}">${dish.oil} ml oil</span> -->
           <span class="tag plain">${slotFor(dish.cat)}</span>
           <span class="tag ${dish.veg ? '' : 'plain'}">${dish.veg ? 'Vegetarian' : 'Contains chicken, fish or egg'}</span>
         </div>
