@@ -95,7 +95,7 @@ export default function PlansPanel() {
                   About {avgK} kcal and {avgP} g protein from us{targets ? `, which is ${pct(avgK, targets.kcal)}% of your energy and ${pct(avgP, targets.pro)}% of your protein target. The rest is yours to fill.` : '. Set your daily targets to see what share of your day that is.'}
                 </div>
                 <button className="btn warm full" style={{ marginTop: '16px' }} onClick={() => toast(`Plan started — ${rupee(net)} (demo, no payment taken)`)}>Start this plan</button>
-                <p className="fineprint" style={{ color: 'rgba(255,255,255,.58)' }}>Demo build — no payment is taken. Pause or cancel any time in the live product.</p>
+                <p className="fineprint" style={{ color: 'rgba(255,255,255,.58)' }}>Our team will reach out to you. No payment is taken. Pause or cancel any time in the live product.</p>
               </>
             )}
           </div>

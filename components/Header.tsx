@@ -11,7 +11,7 @@ const NAV_ITEMS: { id: PanelId; label: string }[] = [
   // { id: 'you', label: 'Your Space' },
   { id: 'learn', label: 'Nutrition' },
   { id: 'plans', label: 'Subscribe' },
-  { id: 'dine', label: 'Dine In' },
+  { id: 'dine', label: 'Order Now' },
   // { id: 'talk', label: 'Talk to Us' },
 ];
 
@@ -30,15 +30,27 @@ export default function Header() {
         </a>
         <div className="navwrap">
           <nav aria-label="Sections">
-            {NAV_ITEMS.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => go(item.id)}
-                aria-current={panel === item.id ? 'true' : 'false'}
-              >
-                {item.label}
-              </button>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              return item.id === 'dine' ? (
+                <button
+                  key={item.id}
+                  onClick={() => go(item.id)}
+                  className='btn warm'
+                  aria-current={panel === item.id ? 'true' : 'false'}
+                >
+                  {item.label}
+                </button>
+              ) : (
+                <button
+                  key={item.id}
+                  onClick={() => go(item.id)}
+                  aria-current={panel === item.id ? 'true' : 'false'}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+
           </nav>
         </div>
       </div>

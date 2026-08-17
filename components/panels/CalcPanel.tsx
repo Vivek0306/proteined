@@ -95,7 +95,7 @@ export default function CalcPanel() {
               </div>
             </div>
 
-            <div className="fg">
+            {/* <div className="fg">
               <span className="label">Health conditions (optional)</span>
               <MultiSelect
                 groups={CONDITIONS}
@@ -109,7 +109,7 @@ export default function CalcPanel() {
                 chipClass="flat"
               />
               <p className="hint">We only use these to shift the numbers we show you — carbohydrate share, protein ceiling, sodium notes. Nothing here is stored or sent anywhere.</p>
-            </div>
+            </div> */}
 
             <div className="fg" style={{ marginBottom: 0 }}>
               <span className="label">Allergies &amp; things to avoid (optional)</span>
@@ -129,6 +129,7 @@ export default function CalcPanel() {
           </div>
           <div style={{ padding: '20px 24px', borderTop: '1px solid var(--line)', background: 'var(--paper)' }}>
             <button className="btn full" onClick={handleCalc}>Calculate my targets</button>
+            <p className="fineprint">For finer calculations you can refer to the calorie calculator from the following <a href="https://www.calculator.net/calorie-calculator.html" className='underline' target="_blank" rel="noopener noreferrer">link</a>.</p>
             <p className="fineprint">This is a general estimate for meal planning, not a clinical prescription. If you are managing a diagnosed condition or taking medication, treat your doctor&apos;s or dietitian&apos;s advice as the one that counts.</p>
           </div>
         </div>
@@ -193,8 +194,8 @@ function ResultPanel({ targets }: { targets: any }) {
           <div className="note" key={i}><b>{n[0]}</b>{n[1]}</div>
         ))}
         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '16px' }}>
-          <button className="btn warm" onClick={() => go('menu')}>Find meals that fit</button>
-          <button className="btn ghost sm" onClick={() => go('you')}>See it in Your Space</button>
+          <button className="btn warm px-5" onClick={() => go('menu')}>Find meals that fit</button>
+          {/* <button className="btn ghost sm" onClick={() => go('you')}>See it in Your Space</button> */}
         </div>
         <p className="fineprint" style={{ color: 'rgba(255,255,255,.58)' }}>Estimates for meal planning. Not a substitute for individual medical or dietetic advice.</p>
       </div>

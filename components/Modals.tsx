@@ -218,9 +218,10 @@ function DishModal({ dish, targets, saved, onClose, onAdd, onSave, onCompare, pr
       <div className="m-body" dangerouslySetInnerHTML={{ __html: body }} />
       <div className="m-foot">
         <span className="price">₹{dish.p}</span>
-        <button className="btn line sm" onClick={onSave}>{isSaved ? 'Saved' : 'Save'}</button>
-        <button className="btn line sm" onClick={onCompare}>Add to compare</button>
-        <button className="btn" onClick={onAdd}>Add to cart</button>
+        {/* <button className="btn line sm" onClick={onSave}>{isSaved ? 'Saved' : 'Save'}</button> */}
+        <button className="btn" onClick={onSave}>{isSaved ? 'Saved' : 'Save'}</button>
+        {/* <button className="btn line sm" onClick={onCompare}>Add to compare</button> */}
+        {/* <button className="btn" onClick={onAdd}>Add to cart</button> */}
       </div>
     </div>
   );

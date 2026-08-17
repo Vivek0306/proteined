@@ -91,7 +91,7 @@ export default function DishCard({ dish, flagOverride }: { dish: Dish; flagOverr
               dangerouslySetInnerHTML={{ __html: BOOKMARK }}
             />
             <button className="btn line sm" onClick={(e) => { e.stopPropagation(); open(); }}>Details</button>
-            <button className="btn sm" onClick={(e) => { e.stopPropagation(); addToCart({ key: 'd:' + dish.id, name: dish.n, price: dish.p, kcal: dish.kcal, pro: dish.pro, fibre: Math.round(dish.carb * 0.14), slot: slotLabel }); }}>Add</button>
+            {/* <button className="btn sm" onClick={(e) => { e.stopPropagation(); addToCart({ key: 'd:' + dish.id, name: dish.n, price: dish.p, kcal: dish.kcal, pro: dish.pro, fibre: Math.round(dish.carb * 0.14), slot: slotLabel }); }}>Add</button> */}
           </span>
         </div>
       </div>

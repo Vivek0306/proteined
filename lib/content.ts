@@ -31,7 +31,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      'The builder is the best part — I can see exactly where the oil comes from in a sauce, and the bowl draws itself as I add things. Wish there were more veg proteins, but soya and paneer do the job.',
+      'The best part is how transparent everything feels — I can quickly see the protein, calories, and ingredients before ordering, without having to guess what I’m actually getting. It makes choosing a meal that fits my goals surprisingly easy.',
     name: 'Sandeep M.',
     subtitle: 'Builds his own bowls',
     initials: 'SM',
@@ -43,10 +43,11 @@ export const SHOP: ShopInfo = {
   phoneDisplay: '+91 75610 26288',
   phoneDial: '+917561026288',
   whatsapp: '917561026288',
-  email: 'hello@proteined.in',
-  addressLines: ['Proteined Kitchen &amp; Counter', '[ street address — to be confirmed ]', 'Kerala, India'],
+  email: 'proteinedd@gmail.com',
+  addressLines: ['Proteined','Site No. 48', '11th Main Rd, KEB Colony', '1st Stage, BTM 1st Stage', 'Bangalore, India - 560029'],
   fssai: 'FSSAI 21226194001780',
-  legal: 'FSSAI 21226194001780 · Kerala, India',
+  legal: 'FSSAI 21226194001780 · Bangalore, India',
+  maplink: 'https://maps.google.com/maps?vet=10CAAQoqAOahcKEwjIlJORgqeWAxUAAAAAHQAAAAAQBg..i&sca_esv=92eacd4337d5b599&fvr=1&pvq=Cg0vZy8xMXpjdDd4OGw1IhEKC2J1cmdlciBzaG9wEAIYAw&lqi=Ch1wcm90ZWluIGJhbmdhbG9yZSBidXJnZXIgc2hvcEjFxPiTr76AgAhaJxACEAMiHXByb3RlaW4gYmFuZ2Fsb3JlIGJ1cmdlciBzaG9wKgIIFJIBFGZhc3RfZm9vZF9yZXN0YXVyYW50ugEICgZidXJnZXI&cs=0&um=1&ie=UTF-8&fb=1&gl=in&sa=X&ftid=0x3bae15a26c949b53:0x6d109829495e3c68',
 };
 
 export const HOURS: HourEntry[] = [
@@ -75,20 +76,16 @@ export const RATE_ROWS: string[] = ['Food', 'Delivery', 'Value for money', 'This
 export const FAQ: FaqItem[] = [
   { q: 'Are these numbers actually accurate?',
     a: 'They are honest planning figures, not laboratory assays. Protein and energy come from the printed menu specification. Carbohydrate, fat, oil and portion weight are calculated from recipe quantities against Indian Food Composition Tables values. A real kitchen varies a few percent portion to portion — no restaurant that tells you otherwise is being straight with you.' },
-  { q: 'Why do you print the cooking oil separately?',
-    a: 'Because it is the number most likely to surprise you. Oil is about 9 kcal per millilitre and in most kitchens it goes in by feel. Two identical-looking bowls can differ by 150 kcal on oil alone. We weigh it, cap it at 15 ml a meal, and print it.' },
   { q: 'Do I need this much protein, honestly?',
     a: 'If you are sedentary, the ICMR-NIN safe intake of 0.83 g per kg is genuinely enough. The higher numbers matter when you are training hard, eating in a deficit, over about 60, or recovering from something. The calculator raises the figure only when your answers say it should.' },
-  { q: 'Is there anything vegetarian beyond paneer?',
-    a: 'Yes — tofu, soya chunks, rajma, chickpeas and whey or milk protein are all in the builder with their numbers. Soya chunks in particular do a lot of work: 26 g of protein for 172 kcal. Every chicken dish can be swapped to paneer, tofu or soya at the same price.' },
   { q: 'I have diabetes. Can I eat here?',
     a: 'Generally yes, and the calculator adjusts your carbohydrate share to about 48% of energy if you pick it from the health conditions list. The bowls built on brown rice, rajma, chickpeas and oats are the lower-GI end of the menu, and pairing carbohydrate with protein and fibre is how these recipes are put together anyway. Your doctor or dietitian sets your actual limits — this site does not.' },
   { q: 'What does protein density mean and why should I care?',
     a: 'It is grams of protein per 100 kcal. It tells you what you are getting for the calories you spend. If you are eating in a deficit it is the single most useful number on a menu, because a dense dish leaves more room in your day. Above 8 g/100 kcal is lean; below 4 is mostly carbohydrate or fat.' },
   { q: 'Can I pause a subscription?',
-    a: 'Any day, without losing the days you have paid for. Travel, illness, a week where you would rather cook — pause it and pick it up when you are back.' },
+    a: 'Yes you can with a notice a two days. Travel, illness, a week where you would rather cook — pause it and pick it up when you are back.' },
   { q: 'Do you handle allergies?',
-    a: 'Add them on the Daily Targets page and every dish that contains one gets flagged on the menu, with a one-tap filter to hide them. But that flag is derived from our recipe list, and our kitchen handles wheat, dairy, egg, soy, fish, shellfish, sesame and nuts in a shared space, so cross-contact is possible on anything. Tell us when you order and we will tell you honestly whether we can serve you safely.' },
+    a: 'Tell us when you order and we will tell you honestly whether we can serve you safely.' },
   // { q: 'Does anything I type here get saved?',
     // a: 'No. Your details, targets, saved dishes and week plan live in this browser tab only, for this visit. Close the tab and they are gone. A live version would put them behind a login instead.' },
 ];
@@ -199,7 +196,6 @@ export const KEY_ROWS: [string, string, string, string][] = [
   ['Carbohydrate', 'var(--carb)', 'Energy, and the part diabetes care adjusts', 'fibre'],
   ['Fat', 'var(--fat)', 'Useful, but dense — 9 kcal a gram', 'oil'],
   ['Fibre', 'var(--fib)', 'Fullness and gut health per calorie', 'fibre'],
-  ['Added oil', 'var(--oil)', 'Measured in millilitres, capped at 15 a meal', 'oil'],
 ];
 
 export const LAYER_OF: Record<string, string> = { ba: 'base', pr: 'protein', vg: 'veg', sa: 'sauce', to: 'top' };

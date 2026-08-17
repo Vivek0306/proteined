@@ -20,7 +20,7 @@ export default function HomePanel() {
       <div className="hero">
         <div className="hero-in">
           <div>
-            <div className="eyebrow">Cloud kitchen &amp; counter · Kerala</div>
+            <div className="eyebrow">Restaurant &amp; Meal Subscription Platform</div>
             <h1>Order in your pyjamas.<br /><em>Hit your protein anyway.</em></h1>
             <p className="lede">
               Every dish is built around a protein target first, then made to taste like something you would actually order on a Friday. Calories and grams printed on everything — no guesswork, no lectures.
@@ -30,8 +30,8 @@ export default function HomePanel() {
               <button className="btn ghost" onClick={() => go('menu')}>Browse the menu</button>
             </div>
             <div className="hero-stats">
-              <div><b className="num">25–36g</b><span>Protein / dish</span></div>
-              <div><b className="num">370–525</b><span>Kcal / dish</span></div>
+              <div><b className="num">25-36g</b><span>Protein / dish</span></div>
+              <div><b className="num">370-525</b><span>Kcal / dish</span></div>
               <div><b className="num">₹179+</b><span>Starting price</span></div>
               <div><b className="num">{MENU.length}</b><span>Dishes costed</span></div>
             </div>
@@ -69,7 +69,7 @@ export default function HomePanel() {
             <span className="ic">
               <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" /></svg>
             </span>
-            <div><b>Every gram printed</b><span>Macros, oil and portion weight on all dishes</span></div>
+            <div><b>Every gram recorded</b><span>Macros and portion weight on all dishes</span></div>
           </div>
           <div>
             <span className="ic">
@@ -87,7 +87,7 @@ export default function HomePanel() {
             <span className="ic">
               <svg viewBox="0 0 24 24"><path d="M20 6H4a1 1 0 00-1 1v3a2.5 2.5 0 010 5v3a1 1 0 001 1h16a1 1 0 001-1v-3a2.5 2.5 0 010-5V7a1 1 0 00-1-1z" /><path d="M12 6v12" strokeDasharray="2 3" /></svg>
             </span>
-            <div><b>No lock-in</b><span>Pause or cancel a plan any day</span></div>
+            <div><b>No lock-in</b><span>Pause or cancel a plan in 2 days notice</span></div>
           </div>
         </div>
       </div>
@@ -97,25 +97,26 @@ export default function HomePanel() {
           <div className="eyebrow">Why the protein angle</div>
           <h2 className="sec-h">Most of us eat enough.<br />Fewer of us eat enough protein.</h2>
           <p className="sub" style={{ marginBottom: '24px' }}>
-            Indian diets are typically cereal-heavy, so energy tends to land while protein falls short — and it falls shorter still for anyone lifting, cutting or working long shifts. Our menu closes that gap at a normal takeaway price, and shows you the maths while it does it.
+            Indian diets are typically carb-centered, so energy tends to land while protein falls short — and it falls shorter still for anyone lifting, cutting or working long shifts. Our menu closes that gap at a normal takeaway price, and shows you the maths while it does it.
           </p>
           <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(268px,1fr))' }}>
             <div className="box"><div className="box-b">
               <h4 style={{ fontSize: '18px', marginBottom: '8px' }}>Numbers on every dish</h4>
-              <p style={{ fontSize: '14px', color: 'var(--ink-2)' }}>Kcal, protein, carbs, fat, added oil and portion weight — plus the full ingredient list with quantities and an allergen read-out.</p>
+              <p style={{ fontSize: '14px', color: 'var(--ink-2)' }}>Kcal, protein, carbs, fat and portion weight — plus the full ingredient list with quantities and an allergen read-out.</p>
             </div></div>
             <div className="box"><div className="box-b">
               <h4 style={{ fontSize: '18px', marginBottom: '8px' }}>Targets that follow you</h4>
               <p style={{ fontSize: '14px', color: 'var(--ink-2)' }}>Set your daily targets once. The gauge at the bottom of the screen tracks what you have added against them, all day.</p>
             </div></div>
             <div className="box"><div className="box-b">
-              <h4 style={{ fontSize: '18px', marginBottom: '8px' }}>Or build it yourself</h4>
-              <p style={{ fontSize: '14px', color: 'var(--ink-2)' }}>Pick a base, stack ingredients, and watch your bowl get plated on screen while cost and macros move live.</p>
+              <h4 style={{ fontSize: '18px', marginBottom: '8px' }}>Eat for the goal</h4>
+              <p style={{ fontSize: '14px', color: 'var(--ink-2)' }}>Whether you’re training, cutting, or simply trying to eat better, choose meals that work for what you're trying to achieve.</p>
             </div></div>
           </div>
         </section>
 
-        <section>
+        {/* Comment out for future-feature    */}
+        {/* <section>
           <div className="eyebrow">Today&apos;s standouts</div>
           <h2 className="sec-h">Three ways in</h2>
           <p className="sub" style={{ marginBottom: '24px' }}>
@@ -127,9 +128,10 @@ export default function HomePanel() {
               return <DishCard key={id} dish={dish} flagOverride={label} />;
             })}
           </div>
-        </section>
+        </section> */}
 
-        <section>
+        {/* Comment out for future-feature    */}
+        {/* <section>
           <div className="eyebrow">Us versus the usual</div>
           <h2 className="sec-h">What you normally can&apos;t find out</h2>
           <p className="sub" style={{ marginBottom: '24px' }}>Not a dig at anyone — most kitchens simply never had a reason to publish this.</p>
@@ -146,7 +148,7 @@ export default function HomePanel() {
               </tbody>
             </table>
           </div>
-        </section>
+        </section> */}
 
         <section>
           <div className="eyebrow">What people say</div>

@@ -116,6 +116,7 @@ export interface ShopInfo {
   addressLines: string[];
   fssai: string;
   legal: string;
+  maplink: string;
 }
 
 export interface HourEntry {

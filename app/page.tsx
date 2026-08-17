@@ -38,7 +38,7 @@ function App() {
       </main>
       <div className="checker thin" aria-hidden="true" />
       <Footer />
-      <Dock />
+      {/* <Dock /> */}
       <Totop />
       <Tray />
       <Drawer />

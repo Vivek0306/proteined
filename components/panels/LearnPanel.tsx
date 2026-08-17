@@ -14,25 +14,47 @@ export default function LearnPanel() {
       <div className="eyebrow">The nutrition behind the menu</div>
       <h2 className="sec-h">Why we count what we count</h2>
       <p className="sub">
-        Four numbers decide whether a meal works for you: how much energy it carries, how much protein comes with it, how much of that energy is added oil, and how much fibre you get along the way.
+        Four numbers help decide whether a meal works for you: how much energy it carries, how much protein comes with it, how many carbs it contains, and how much fat rounds it out.
       </p>
 
       <div className="stack" style={{ paddingTop: '32px' }}>
-        <section>
-          <div className="statgrid">
-            <div><b className="num">0.83</b><span>g protein per kg body weight — ICMR-NIN 2020 safe intake for a healthy adult</span></div>
-            <div><b className="num">1.2-2.0</b><span>g/kg — the working range once you are training seriously</span></div>
-            <div><b className="num">~9</b><span>kcal in a single millilitre of oil — the easiest number to lose track of</span></div>
-            <div><b className="num">30 g</b><span>fibre a day, the target most Indian adults miss</span></div>
+        <div className="statgrid">
+          <div>
+            <b className="num">0.83</b>
+            <span>
+              g/kg — ICMR-NIN 2020 reference protein intake for a healthy adult
+            </span>
           </div>
-        </section>
 
-        <section>
+          <div>
+            <b className="num">1.2–2.0</b>
+            <span>
+              g/kg — a commonly used protein range for people training regularly
+            </span>
+          </div>
+
+          <div>
+            <b className="num">30 g+</b>
+            <span>
+              protein — a useful benchmark for a protein-forward main meal
+            </span>
+          </div>
+
+          <div>
+            <b className="num">4</b>
+            <span>
+              numbers — calories, protein, carbs, and fat give you the clearest picture of a meal
+            </span>
+          </div>
+        </div>
+
+        {/* Commented for future-use */}
+        {/* <section>
           <div className="eyebrow">The gap, drawn</div>
           <h3 style={{ fontSize: '26px', marginBottom: '10px' }}>Energy usually lands. Protein usually doesn&apos;t.</h3>
           <div className="rdakey"><i /> The vertical mark is the ICMR-NIN safe intake for a 70 kg adult</div>
           <div className="box"><div className="box-b" id="gapbars"><GapBars /></div></div>
-        </section>
+        </section> */}
 
         <section>
           <div className="eyebrow">Protein density</div>
@@ -134,7 +156,7 @@ function ColourKey({ setOpenGlossKey }: { setOpenGlossKey: (k: string) => void }
       {open && (
         <div className="disc-b"><div className="inner">
           <p className="sub" style={{ marginBottom: '18px' }}>
-            Protein, carbohydrate, fat, fibre and added oil each keep the same colour on every card, chart and label. Bright colour here always means &ldquo;this is a number that matters&rdquo; — never decoration.
+            Protein, carbohydrate, fat and fibre each keep the same colour on every card, chart and label. Bright colour here always means &ldquo;this is a number that matters&rdquo; — never decoration.
           </p>
           <div className="subgrid">
             {KEY_ROWS.map((r) => (
